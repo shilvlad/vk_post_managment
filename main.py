@@ -15,7 +15,7 @@ class VKParser:
         """Авторизация в VK"""
         print("Выполняю авторизацию...")
 
-        # Получаем данные для авторизации
+        # Получить данные для авторизации
         auth_url = "https://oauth.vk.com/authorize"
         auth_params = {
             'client_id': '6121396',
@@ -125,7 +125,7 @@ class VKParser:
         for i, post in enumerate(posts, 1):
             print(f"Удаляю пост {i}/{len(posts)}...")
 
-            # Для удаления поста нужен его ID и owner_id
+            # Что бы удалить пост нужен его ID и owner_id
             response = self._make_api_request('wall.delete', {
                 'owner_id': self.user_id,
                 'post_id': post['id']
@@ -141,7 +141,7 @@ class VKParser:
                     print(f"   Код ошибки: {response['error']['error_code']}")
                     print(f"   Сообщение: {response['error']['error_msg']}")
 
-            # Задержка для избежания лимитов API
+            # Задержка что б ВК не блочил
             time.sleep(1)
 
         print(f"\nРезультат удаления:")
